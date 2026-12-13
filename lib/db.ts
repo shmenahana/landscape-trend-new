@@ -151,10 +151,11 @@ if (!global.__mp_db) {
   if (!has("originalPhotos")) {
     db.exec(`ALTER TABLE orders ADD COLUMN originalPhotos TEXT`);
   }
-  // Short side of each photo's crop in SOURCE px (index-aligned with
-  // `photos`; null entry = FIT or unknown). Under 720 means the crop was
-  // upscaled to print — the dashboard flags it "low res". JSON; null on
-  // orders placed before this existed.
+  // SOURCE px spanning the print cell for each photo (index-aligned with
+  // `photos`): FILL's crop short side, or FIT's at its zoom (FIT stored null
+  // before 2026-12). null entry = unknown. Under 720 means it was upscaled to
+  // print — the dashboard flags it "low res". JSON; null on orders placed
+  // before this existed.
   if (!has("cropPx")) {
     db.exec(`ALTER TABLE orders ADD COLUMN cropPx TEXT`);
   }

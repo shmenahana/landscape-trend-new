@@ -2,6 +2,37 @@
 
 Agents: log every change here with timestamp, role, file, and what was done.
 
+## 2026-12-13 — FIT zoom slider + pan
+- lib/cropImage.ts: getFitImg(src, quality, view?) — view = {zoom, offsetX,
+  offsetY} (offsets in 720-cell px). Rendering moved into renderFit() (same
+  code, returns the canvas); only the visible part of a zoomed photo is drawn;
+  blur skipped when the photo covers the cell. New helpers: fitOutSize,
+  fitFillZoom, fitSlack, clampFitOffset, fitCellSourcePx, fitLayout,
+  getFitPreviewSource, FIT_MAX_ZOOM (= FILL_MAX_ZOOM = 3). S clamp unchanged.
+- app/CropStep.tsx: FIT zoom slider (1..3, same markup as FILL's); live
+  preview = renderFit at 400px from a 1000px source, drawn into the preview
+  and the FIT tile. No full-size render while adjusting: the up-front zoom-1
+  render (as before) is reused if the view is untouched, otherwise getFitImg
+  runs ONCE on Use Photo behind a disabled "Preparing your photo…" spinner
+  button (ref guard: a slipped-in second tap can't render again; stays locked
+  after hand-off). Pointer-event drag (touch + mouse) only on axes with slack;
+  native non-passive touchmove preventDefault while pannable (without it a
+  fast flick swallowed the next tap). Soft-print note past long/600 zoom;
+  slider never capped. FILL untouched.
+- cropPx now stored for EVERY FIT photo (was null): floor(720·longSide /
+  (600·zoom)) = source px spanning the cell, same measure as FILL. Badge rule
+  unchanged (< 720), so it lines up with the customer's soft note. Nothing
+  read null as "this was FIT" (checked all readers); comments in
+  app/dashboard/page.tsx and lib/db.ts updated. Older orders keep null.
+  /order (events) uses the same CropStep, so it stores it too.
+- Verified: zoom 1.0 output byte-identical to HEAD for 3024x4032, 4032x3024,
+  2000x2000, 500x400; geometry tables A–D exact; phone-emulated touch drag
+  pans + clamps; 0 full renders while adjusting, 1 on Use Photo (0 if
+  untouched); longest block while dragging at 4x CPU 69–93ms; production
+  build clean. Two local cash orders (1080x807): DB cropPx [1296,762,432] and
+  [720,682,269 (FILL)]; dashboard badge only on 432/682/269; test orders and
+  their uploads deleted afterwards.
+
 ## 2026-11-18 — Flat shipping $6.99 -> $8.99 (deployed, b6fc30b)
 - lib/pricing.ts: SHIPPING_CENTS 699 -> 899. Single source: /shop totals and
   copy, gallery totals, payment-intent amounts and stored shippingRate all

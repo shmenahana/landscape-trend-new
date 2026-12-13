@@ -58,3 +58,18 @@
   local http server, and forward the socket 'connect' as 'secureConnect'
   (Stripe's Node client only writes the body on secureConnect). Stripe.js
   rejects fake client secrets in Elements — test the request, not the form.
+
+## Touch panning on a custom element (CropStep FIT)
+- `touch-action: none` + pointer events is NOT enough: Chrome's gesture
+  detector still sees a fast flick as a fling, and the next tap anywhere
+  (Use Photo) is spent cancelling it — pointerdown/up fire, no click. Also
+  cancel `touchmove` with a native `{ passive: false }` listener (React's
+  touch listeners are passive), as react-easy-crop does. Test: fast CDP
+  touch swipe, then ONE touch tap on a button — must click first time.
+- Playwright `tap()` after raw CDP touch sequences is unreliable; tap with
+  CDP touchStart/touchEnd at the element's box instead.
+
+## Background servers on Windows (Git Bash)
+- A `next start` task killed with Stop-Process reports "exit 127" in Git
+  Bash. That is the kill, not "command not found" — check the log for
+  "Ready" before assuming the command is broken.

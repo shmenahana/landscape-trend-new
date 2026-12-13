@@ -42,7 +42,8 @@ type Order = {
   // Uncropped copy per photo (index-aligned with `photos`); null when the
   // order predates source uploads. Derived server-side from what's on disk.
   sourcePhotos?: (string | null)[];
-  // FILL crop short side in source px per photo; null = FIT / unknown.
+  // Source px spanning the print cell per photo (FILL crop short side, or FIT
+  // at its zoom); null = unknown (older orders, incl. FIT before 2026-12).
   cropPx?: (number | null)[];
   // Promo applied at /shop checkout (from the Stripe intent) + dollars off.
   promoCode?: string | null;
