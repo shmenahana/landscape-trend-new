@@ -2,7 +2,7 @@
 
 Agents: log every change here with timestamp, role, file, and what was done.
 
-## 2026-12-13 — FIT zoom slider + pan
+## 2026-12-13 — FIT zoom slider + pan (deployed, 7f3febb)
 - lib/cropImage.ts: getFitImg(src, quality, view?) — view = {zoom, offsetX,
   offsetY} (offsets in 720-cell px). Rendering moved into renderFit() (same
   code, returns the canvas); only the visible part of a zoomed photo is drawn;
@@ -32,6 +32,14 @@ Agents: log every change here with timestamp, role, file, and what was done.
   build clean. Two local cash orders (1080x807): DB cropPx [1296,762,432] and
   [720,682,269 (FILL)]; dashboard badge only on 432/682/269; test orders and
   their uploads deleted afterwards.
+- Git: 7f3febb pushed to claude/magnet-parlor-system-JBzAG; main
+  fast-forwarded 6832722 -> 7f3febb.
+- PRODUCTION: deploy.py -> server_deploy.sh, .env and DB preserved, build OK,
+  pm2 reload, https 200. Live /shop chunk contains the new code.
+- Live (iPhone 13 profile, CPU 4x, no order placed): FIT slider 1..3; finger
+  drag to 3 with 0 full renders; longest main-thread block 102ms; Use Photo
+  showed the spinner, 1 render, photo kept at the panned position; FILL
+  default, max 3, touch pan, Use Photo OK.
 
 ## 2026-11-18 — Flat shipping $6.99 -> $8.99 (deployed, b6fc30b)
 - lib/pricing.ts: SHIPPING_CENTS 699 -> 899. Single source: /shop totals and
